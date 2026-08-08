@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="QR Studio - créez des QR codes URL, Wi-Fi et contact.">
+<title>QR Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="badge">⚡ QR STUDIO</div>
+    <h1>Crée. <span>Scanne.</span> Partage.</h1>
+    <p>Crée gratuitement des QR codes propres et prêts à partager.</p>
+  </header>
+
+  <section class="card">
+    <div class="tabs">
+      <button class="tab active" data-mode="url">🔗 Lien</button>
+      <button class="tab" data-mode="wifi">📶 Wi-Fi</button>
+      <button class="tab" data-mode="contact">👤 Contact</button>
+    </div>
+
+    <form id="qrForm">
+      <div id="urlFields" class="mode">
+        <label for="url">Lien ou texte</label>
+        <input id="url" placeholder="https://exemple.com">
+      </div>
+
+      <div id="wifiFields" class="mode hidden">
+        <label for="wifiName">Nom du Wi-Fi</label>
+        <input id="wifiName" placeholder="Mon Wi-Fi">
+        <label for="wifiPassword">Mot de passe</label>
+        <input id="wifiPassword" type="password" placeholder="Mot de passe">
+        <label for="wifiSecurity">Sécurité</label>
+        <select id="wifiSecurity">
+          <option value="WPA">WPA / WPA2 / WPA3</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">Aucune</option>
+        </select>
+      </div>
+
+      <div id="contactFields" class="mode hidden">
+        <div class="grid2">
+          <div><label for="firstName">Prénom</label><input id="firstName" placeholder="Alex"></div>
+          <div><label for="lastName">Nom</label><input id="lastName" placeholder="Dupont"></div>
+        </div>
+        <label for="phone">Téléphone</label>
+        <input id="phone" placeholder="+32 ...">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="alex@example.com">
+      </div>
+
+      <div class="options">
+        <div><label for="foreground">QR</label><input id="foreground" type="color" value="#111111"></div>
+        <div><label for="background">Fond</label><input id="background" type="color" value="#ffffff"></div>
+        <div><label for="size">Taille</label>
+          <select id="size">
+            <option value="180">180 px</option>
+            <option value="220" selected>220 px</option>
+            <option value="280">280 px</option>
+            <option value="320">320 px</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="primary" type="submit">✨ Générer</button>
+      <p id="message" class="message"></p>
+    </form>
+
+    <div class="preview">
+      <div id="placeholder">Ton QR code apparaîtra ici</div>
+      <div id="qrcode"></div>
+    </div>
+
+    <div class="actions">
+      <button id="download" class="secondary" disabled>⬇ PNG</button>
+      <button id="copy" class="secondary" disabled>📋 Copier</button>
+    </div>
+  </section>
+
+  <section class="tips">
+    <div><b>🔒 Privé</b><span>Les données restent dans ton navigateur.</span></div>
+    <div><b>📱 Mobile</b><span>Interface adaptée au téléphone.</span></div>
+    <div><b>⚡ Rapide</b><span>Génération en quelques secondes.</span></div>
+  </section>
+
+  <footer>QR Studio · 2026</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
